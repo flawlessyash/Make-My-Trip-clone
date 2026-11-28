@@ -253,8 +253,8 @@
                                 <span class="price-note">+ ₹{{ hotel.taxes }} taxes &amp; fees / night</span>
                             </div>
 
-                            <a href="{% url 'login' %}" class="btn-select">
-                                Select
+                            <a href="{% url 'book_service' %}?service_type=hotel&title={{ hotel.name|urlencode }}&price={{ hotel.price }}&date={{ checkin }}" class="btn-select">
+                                Book Now
                             </a>
 
                         </div>

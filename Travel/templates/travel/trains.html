@@ -276,7 +276,7 @@
                 <!-- CLASS AVAILABILITY BOXES -->
                 <div class="train-classes-row">
                     {% for cls in tr.classes %}
-                    <div class="class-box">
+                    <a href="{% url 'book_service' %}?service_type=train&title={{ tr.name|urlencode }}+#{{ tr.number }}+({{ cls.code }})&price={{ cls.price }}&date={{ travel_date|default:today }}" class="class-box" style="text-decoration: none;">
                         <div class="class-box-top">
                             <span class="class-code">{{ cls.code }}</span>
                             <span class="class-price">{{ cls.price }}</span>
@@ -284,7 +284,7 @@
                         <div class="class-status {{ cls.status_type }}">
                             {{ cls.status }}
                         </div>
-                    </div>
+                    </a>
                     {% endfor %}
                 </div>
 

@@ -201,9 +201,9 @@
                             <div class="price-sub">Starting from</div>
                             <div class="package-price">₹{{ pkg.price }} <span>/ person</span></div>
                         </div>
-                        <button type="button" class="package-action-btn">
+                        <a href="{% url 'book_service' %}?service_type=holiday&title={{ pkg.title|urlencode }}&price={{ pkg.price }}&date={{ travel_date|default:today }}" class="package-action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
                             Book Now
-                        </button>
+                        </a>
                     </div>
 
                 </div>

@@ -30,10 +30,20 @@
                 My Trips
             </a>
 
+            {% if user.is_authenticated %}
+            <div class="mmt-user-link">
+                <img src="{% static 'travel/images/icon_user.svg' %}" alt="User" class="user-link-icon" width="16" height="16">
+                <span>Hi, {{ user.first_name|default:user.username }}</span>
+            </div>
+            <a href="{% url 'logout' %}" class="mmt-user-link" style="color: #c5221f;">
+                <span>Logout</span>
+            </a>
+            {% else %}
             <a href="{% url 'login' %}" class="mmt-user-link">
                 <img src="{% static 'travel/images/icon_user.svg' %}" alt="Login" class="user-link-icon" width="16" height="16">
                 <span>Login / Create Account</span>
             </a>
+            {% endif %}
 
             <div class="mmt-language">
                 INR | English

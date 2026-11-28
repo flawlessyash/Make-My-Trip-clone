@@ -247,7 +247,7 @@
 
                 <div>
                     <div class="flight-price">₹{{ fl.price_formatted }}</div>
-                    <a href="#" class="book-btn">Book Now</a>
+                    <a href="{% url 'book_service' %}?service_type=flight&title={{ fl.airline }}+{{ fl.flight_code }}+({{ fl.from_city }}+→+{{ fl.to_city }})&price={{ fl.price }}&date={{ departure|default:today }}" class="book-btn">Book Now</a>
                 </div>
 
             </div>
